@@ -4,6 +4,7 @@ import TypesResult from "../componants/typesResults";
 import CustomImagePickerModale from "../componants/customs/customImagePicker";
 import { useTheme } from "../../ThemeContext";
 import ResetCrossBox from "../componants/resetCross/resetCrossBox";
+import { API_URLS } from '../../api';
 
 export default function Types() {
     const { theme, currentColors } = useTheme();
@@ -19,7 +20,7 @@ export default function Types() {
     }
 
     useEffect(() => {
-        fetch("https://tyradex.app/api/v1/types")
+        fetch(API_URLS.tyradex.types)
             .then(res => res.json())
             .then(data => setTypes(data))
             .catch(console.error);
@@ -28,7 +29,7 @@ export default function Types() {
     useEffect(() => {
         if (typeForm.type1 !== "none") {
             setLoading(true);
-            let url = "https://tyradex.app/api/v1/types/" + strNoAccent(typeForm.type1.toLowerCase());
+            let url = API_URLS.tyradex.types + strNoAccent(typeForm.type1.toLowerCase());
             if (typeForm.type2 !== "none") {
                 url += "/" + strNoAccent(typeForm.type2.toLowerCase());
             }

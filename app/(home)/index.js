@@ -8,6 +8,7 @@ import { sanitizeString } from "../../utils";
 import { StatusBar } from 'expo-status-bar';
 import { useTheme } from "../../ThemeContext";
 import AlertNoInternetModal from "../componants/alertModals/alertNoInternetModal";
+import { API_URLS } from '../../api';
 
 export default function Pokedex() {
     const { theme, currentColors } = useTheme();
@@ -58,7 +59,7 @@ export default function Pokedex() {
     useEffect(() => {
         if (isConnected) {
             setLoading(true);
-            fetch('https://tyradex.app/api/v1/pokemon')
+            fetch(API_URLS.tyradex.allPokemons)
                 .then(res => res.json())
                 .then(data => {
                     data.shift();

@@ -4,6 +4,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import context from "../../context";
 import AlertReleasePokemonModal from "../componants/alertModals/alertReleasePokemonModal";
 import { useTheme } from "../../ThemeContext";
+import { API_URLS } from '../../api';
 
 export default function Equipe() {
   const { currentColors } = useTheme();
@@ -22,7 +23,7 @@ export default function Equipe() {
     try {
       const responses = await Promise.all(
         data.map((id) =>
-          fetch(`https://tyradex.app/api/v1/pokemon/${id}`).then((res) => res.json())
+          fetch(API_URLS.tyradex.pokemonById(id)).then((res) => res.json())
         )
       );
       setPokemons(responses);

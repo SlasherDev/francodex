@@ -8,6 +8,7 @@ import CustomImagePickerModale from "../componants/customs/customImagePicker";
 import CustomPickerSymbols from "../componants/customs/CustomPickerSymbols";
 import ResetCrossBox from "../componants/resetCross/resetCrossBox";
 import { useTheme } from "../../ThemeContext";
+import { API_URLS } from '../../api';
 
 
 export default function Filter() {
@@ -80,7 +81,7 @@ export default function Filter() {
 
     const [pokemons, setPokemons] = useState([]);
     useEffect(() => {
-        fetch('https://tyradex.app/api/v1/pokemon')
+        fetch(API_URLS.tyradex.allPokemons)
             .then(res => {
                 if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`);
@@ -101,7 +102,7 @@ export default function Filter() {
     // Store full type objects (with sprites) like types.js does
     const [types, setTypes] = useState([]);
     useEffect(() => {
-        fetch("https://tyradex.app/api/v1/types")
+        fetch(API_URLS.tyradex.types)
             .then(res => {
                 if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`);
@@ -126,7 +127,7 @@ export default function Filter() {
 
     const [generations, setGenerations] = useState([]);
     useEffect(() => {
-        fetch("https://tyradex.app/api/v1/gen")
+        fetch(API_URLS.tyradex.generation)
             .then(res => {
                 if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`);

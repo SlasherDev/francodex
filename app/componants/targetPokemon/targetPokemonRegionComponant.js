@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import context from "../../../context";
 import { useTheme } from "../../../ThemeContext";
+import { API_URLS } from '../../../api';
 
 export default function TargetPokemonRegionComponant({ targetpokemon }) {
     const { params } = useContext(context);
@@ -22,7 +23,7 @@ export default function TargetPokemonRegionComponant({ targetpokemon }) {
 
         // Générer les URLs en récupérant les régions dans le tableau `region`
         const urls = targetpokemon.region.map(regionData =>
-            `https://tyradex.app/api/v1/pokemon/${targetpokemon.pokedex_id}/${regionData.region}`
+            API_URLS.tyradex.pokemonByRegion(targetpokemon.pokedex_id, regionData.region)
         );
 
         Promise.all(

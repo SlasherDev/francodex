@@ -9,6 +9,7 @@ import TargetPokemonPreComponant from "./componants/targetPokemon/targetPokemonP
 import TargetPokemonNextComponant from "./componants/targetPokemon/targetPokemonNextComponant";
 import TargetPokemonRegionComponant from "./componants/targetPokemon/targetPokemonRegionComponant";
 import { useTheme } from "../ThemeContext";
+import { API_URLS } from '../api';
 
 export default function Details() {
 
@@ -20,9 +21,9 @@ export default function Details() {
 
     /*const [poke, setPoke] = useState()
     const spePoke = (id) => {
-        fetch('https://tyradex.app/api/v1/pokemon/' + id)
+        fetch(API_URLS.tyradex.pokemonById(id)
         .then(res => res.json())
-        .then(data => setPoke(data))r
+        .then(data => setPoke(data))
         .catch(console.error)
         }*/
 
@@ -32,7 +33,7 @@ export default function Details() {
     const [targetPokemonRegion, setTargetPokemonRegion] = useState([]);
 
     useEffect(() => {
-        fetch('https://tyradex.app/api/v1/pokemon/' + id)
+        fetch(API_URLS.tyradex.pokemonById(id))
             .then(res => res.json())
             .then(data => setPokemon(data))
             .catch(console.error)
@@ -57,7 +58,7 @@ export default function Details() {
 
     const [types, setTypes] = useState([]);
     useEffect(() => {
-        fetch("https://tyradex.app/api/v1/types")
+        fetch(API_URLS.tyradex.types)
             .then(res => res.json())
             .then(data => setTypes(data.map(type => type)))
             .catch(console.error)

@@ -5,6 +5,7 @@ import TrainerEditForm from "../componants/TrainerEditForm";
 import context from "../../context";
 import profileImages from '../utils/imageMapper';
 import { useTheme } from "../../ThemeContext";
+import { API_URLS } from '../../api';
 
 
 export default function Trainer() {
@@ -15,7 +16,7 @@ export default function Trainer() {
     const [types, setTypes] = useState([]);
 
     useEffect(() => {
-        fetch("https://tyradex.app/api/v1/types")
+        fetch(API_URLS.tyradex.types)
             .then(res => res.json())
             .then(data => setTypes(data))
             .catch(console.error)

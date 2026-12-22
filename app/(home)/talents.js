@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, ToastAndroid, View } from "react-native";
 import { sanitizeString } from "../../utils";
 import { useTheme } from "../../ThemeContext";
+import { API_URLS } from '../../api';
 
 export default function Talents() {
     const { currentColors } = useTheme();
@@ -10,7 +11,7 @@ export default function Talents() {
     const [pokemons, setPokemons] = useState([])
     const [input, setInput] = useState('');
     useEffect(() => {
-        fetch('https://tyradex.app/api/v1/pokemon')
+        fetch(API_URLS.tyradex.allPokemons)
             .then(res => res.json())
             .then(data => {
                 data.shift(); // Remove the first element

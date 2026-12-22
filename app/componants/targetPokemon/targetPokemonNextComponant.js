@@ -2,13 +2,14 @@ import { useContext, useEffect, useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import context from "../../../context";
 import { useTheme } from "../../../ThemeContext";
+import { API_URLS } from '../../../api';
 
 export default function TargetPokemonNextComponant({ targetpokemon }) {
   const { params } = useContext(context);
   const { theme, currentColors } = useTheme();
 
   function buildPokemonUrl(id) {
-    return `https://tyradex.app/api/v1/pokemon/${id}`;
+    return API_URLS.tyradex.pokemonById(id);
   }
 
   const styles = StyleSheet.create({

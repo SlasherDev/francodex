@@ -12,6 +12,7 @@ import SaveButton from './buttons/saveButton';
 import ResetButton from './buttons/resetButton';
 import CancelButton from './buttons/cancelButton';
 const { regions_with_cities, profilePics } = require('../regions_pokemon.json');
+import { API_URLS } from '../../api';
 
 export default function TrainerEditForm({ onCancel }) {
     const { trainer, setTrainer } = useContext(context);
@@ -64,7 +65,7 @@ export default function TrainerEditForm({ onCancel }) {
     };
 
     useEffect(() => {
-        fetch("https://tyradex.app/api/v1/types")
+        fetch(API_URLS.tyradex.types)
             .then(res => res.json())
             .then(data => setTypes(data))
             .catch(console.error);

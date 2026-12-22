@@ -54,6 +54,10 @@ export default function Layout() {
                 name="filter"
                 options={{ title: 'Filtre avancé', drawerIcon: ({ color }) => <Ionicons name="filter" size={iconSize} color={color} /> }}
             />
+                <Drawer.Screen
+                    name="randomizer"
+                    options={{ title: 'Randomizer', drawerIcon: ({ color }) => <Ionicons name="shuffle-outline" size={iconSize} color={color} /> }}
+                />
             <Drawer.Screen
                 name="settings"
                 options={{ title: 'Paramètres', drawerIcon: ({ color }) => <Ionicons name="settings" size={iconSize} color={color} /> }}
